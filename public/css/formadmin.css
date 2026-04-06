@@ -1,0 +1,458 @@
+body { font-family: "Playfair Display", serif !important; }
+    
+    /* Mobile Styles */
+    @media (max-width: 768px) {
+      /* Hide desktop header */
+      .desktop-header {
+        display: none !important;
+      }
+      
+      /* Mobile Header */
+      .mobile-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        background-color: #F5E6B3;
+      }
+      
+      .mobile-header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      
+      .mobile-profile-image {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        object-fit: cover;
+        background-color: #000;
+      }
+      
+      .mobile-dashboard-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #000;
+      }
+      
+      .mobile-header-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+      }
+      
+      .mobile-user-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+      }
+      
+      .mobile-admin-name {
+        font-size: 14px;
+        color: #000;
+      }
+      
+      .mobile-user-button i {
+        font-size: 12px;
+        transition: transform 0.3s;
+      }
+      
+      .mobile-user-button[aria-expanded="true"] i {
+        transform: rotate(180deg);
+      }
+      
+      .mobile-user-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 8px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        min-width: 120px;
+        z-index: 1000;
+      }
+      
+      .mobile-user-dropdown.hidden {
+        display: none;
+      }
+      
+      .mobile-logout-button {
+        width: 100%;
+        padding: 10px 16px;
+        text-align: left;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        color: #dc2626;
+        transition: background-color 0.2s;
+      }
+      
+      .mobile-logout-button:hover {
+        background-color: #fee;
+      }
+      
+      /* Hide desktop sidebar */
+      #sidebar {
+        display: none !important;
+      }
+      
+      /* Mobile Navigation */
+      .mobile-nav {
+        display: flex !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: #fef08a;
+        border-top: 1px solid rgba(0,0,0,0.1);
+        padding: 8px 0;
+        z-index: 100;
+        justify-content: space-around;
+      }
+      
+      .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 6px 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      
+      .mobile-nav-item.active {
+        color: #fca311;
+      }
+      
+      .mobile-nav-item i {
+        font-size: 18px;
+      }
+      
+      .mobile-nav-item span {
+        font-size: 10px;
+      }
+      
+      /* Mobile Main Content */
+      #content {
+        padding: 12px !important;
+        padding-bottom: 70px !important;
+      }
+      
+      /* ===== MOBILE PROFILE SECTION ===== */
+      #section-profile {
+        padding: 16px 12px !important;
+      }
+      
+      /* Hide profile section title di mobile */
+      .mobile-profile-section {
+        display: none !important;
+      }
+      
+      #section-profile .bg-white {
+        border-radius: 24px;
+        padding: 24px 16px !important;
+        max-width: 100%;
+        width: 100%;
+      }
+      
+      #section-profile h2 {
+        font-size: 18px !important;
+        margin-bottom: 20px !important;
+        text-align: center !important;
+      }
+      
+      #section-profile .flex.flex-col.items-center {
+        gap: 16px !important;
+        align-items: center !important;
+      }
+      
+      #section-profile .flex.flex-col.items-center i.fa-user-circle {
+        font-size: 56px !important;
+        margin-bottom: 8px;
+      }
+      
+      #section-profile .div5 {
+        margin-bottom: 12px;
+        width: 100%;
+      }
+      
+      #section-profile .label1 {
+        font-size: 13px !important;
+        padding: 10px 16px !important;
+      }
+      
+      #section-profile .span1 {
+        font-size: 14px !important;
+        padding: 10px 16px !important;
+      }
+      
+      #section-profile .fa-pencil-alt {
+        font-size: 14px;
+      }
+      
+      /* ===== MOBILE FEEDBACK SECTION ===== */
+      #section-feedback {
+        padding: 16px 12px !important;
+      }
+      
+      #section-feedback .bg-white {
+        padding: 20px 12px !important;
+        border-radius: 24px;
+      }
+      
+      #section-feedback h2 {
+        font-size: 18px !important;
+        margin-bottom: 16px !important;
+      }
+      
+      #section-feedback .space-y-6 {
+        gap: 12px !important;
+      }
+      
+      #section-feedback article {
+        padding: 16px !important;
+        border-radius: 12px !important;
+      }
+      
+      #section-feedback article h3 {
+        font-size: 15px !important;
+      }
+      
+      #section-feedback article p {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+      }
+      
+      /* ===== MOBILE REGISTRANT & STUDENTS SECTION ===== */
+      #section-registrant,
+      #section-students {
+        padding: 0 !important;
+      }
+      
+      /* Mobile Registrant Cards */
+      .registrant-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 12px !important;
+        background-color: white;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        gap: 12px;
+      }
+      
+      .registrant-row > div:first-child {
+        width: 100%;
+        margin-bottom: 0 !important;
+      }
+      
+      .registrant-row > div:first-child .flex {
+        gap: 12px;
+      }
+      
+      .registrant-row .w-14.h-14 {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 20px !important;
+        flex-shrink: 0;
+      }
+      
+      .registrant-row h2 {
+        font-size: 15px !important;
+      }
+      
+      .registrant-row p {
+        font-size: 11px !important;
+      }
+      
+      .registrant-row > div:last-child {
+        width: 100%;
+        justify-content: flex-start !important;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      
+      .registrant-row > div:last-child span,
+      .registrant-row > div:last-child select {
+        font-size: 11px !important;
+        padding: 6px 12px !important;
+        height: auto !important;
+        min-height: 32px;
+        flex-shrink: 0;
+      }
+      
+      /* Mobile Search */
+      #search-registrant-form,
+      #search-students-form {
+        max-width: 100% !important;
+      }
+      
+      #search-registrant,
+      #search-students {
+        font-size: 12px !important;
+        padding: 10px 14px !important;
+      }
+      
+      /* Mobile Filter Buttons */
+      .flex.flex-wrap.justify-between {
+        flex-direction: column !important;
+        gap: 12px !important;
+        padding: 12px !important;
+        border-radius: 16px !important;
+      }
+      
+      .flex.flex-wrap.justify-between ul {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: flex-start;
+      }
+      
+      .flex.flex-wrap.justify-between ul li {
+        flex: 0 0 auto;
+      }
+      
+      .flex.flex-wrap.justify-between ul li button {
+        font-size: 11px !important;
+        padding: 6px 10px !important;
+        white-space: nowrap;
+      }
+      
+      /* Section containers */
+      section[aria-label="Registrant list"],
+      section[aria-label="Students list"] {
+        padding: 12px !important;
+        border-radius: 16px !important;
+      }
+      
+      /* Modal Responsive */
+      .modal-content {
+        max-width: 95% !important;
+        max-height: 85vh !important;
+        margin: 20px;
+      }
+      
+      .modal-header {
+        padding: 16px !important;
+      }
+      
+      .modal-title {
+        font-size: 16px !important;
+      }
+      
+      .modal-body {
+        padding: 12px !important;
+      }
+      
+      .profile-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      
+      .info-card {
+        padding: 12px !important;
+      }
+      
+      .card-header h3 {
+        font-size: 14px !important;
+      }
+      
+      .field label {
+        font-size: 11px !important;
+      }
+      
+      .field p {
+        font-size: 13px !important;
+      }
+    }
+    
+    /* Desktop only styles */
+    @media (min-width: 769px) {
+      .mobile-header {
+        display: none;
+      }
+      
+      .mobile-nav {
+        display: none;
+      }
+      
+      .mobile-profile-section {
+        display: none;
+      }
+    }
+    .change-password-form i.fas.fa-user {
+      font-size: 1.875rem; /* text-3xl */
+      margin-bottom: 0.5rem; /* mb-2 */
+      color: #000000;
+    }
+    .change-password-form p {
+      color: #000000;
+      font-size: 1rem; /* text-base */
+      margin-bottom: 1.5rem; /* mb-6 */
+    }
+    .change-password-form .input-wrapper {
+      position: relative;
+      width: 100%;
+      margin-bottom: 1.25rem; /* mb-5 or mb-7 for last */
+    }
+    .change-password-form .input-wrapper:last-child {
+      margin-bottom: 1.75rem; /* mb-7 */
+    }
+    .change-password-form input[type="password"] {
+      width: 100%;
+      background-color: #F9E9C7;
+      border-radius: 0.5rem; /* rounded-lg */
+      padding: 0.75rem 3rem 0.75rem 1rem; /* py-3 px-10 pr-12 */
+      color: #4b5563; /* text-gray-700 */
+      font-size: 0.875rem; /* text-sm */
+      outline: none;
+      border: none;
+      box-sizing: border-box;
+    }
+    .change-password-form input::placeholder {
+      color: #4b5563; /* placeholder-gray-700 */
+    }
+    .change-password-form button.toggle-visibility {
+      position: absolute;
+      right: 0.75rem; /* right-3 */
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #4b5563; /* text-gray-600 */
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .change-password-form button.toggle-visibility:hover {
+      color: #111827; /* text-gray-900 */
+    }
+    .change-password-form button.toggle-visibility:focus {
+      outline: none;
+    }
+    .change-password-form button.submit-btn {
+      background-color: #FFD966;
+      border-radius: 0.5rem; /* rounded-lg */
+      padding: 0.5rem 1.5rem; /* py-2 px-6 */
+      color: #000000;
+      font-size: 1rem; /* text-base */
+      border: none;
+      cursor: pointer;
+      font-family: 'Quicksand', sans-serif;
+    }
+    .change-password-form button.submit-btn:hover {
+      background-color: #f7d94c;
+    }
+
+
+

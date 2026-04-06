@@ -1,0 +1,211 @@
+
+    /* ===== RESET ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ===== BASE ===== */
+    
+    body { 
+    font-family: "Times New Roman", Times, serif; 
+    background-image: url('../../img/backgroundlandingpage.png'); 
+    background-repeat: no-repeat; 
+    background-position: center; 
+    background-size: cover;
+    color: #1a1a1a; 
+    min-height: 100vh; 
+    overflow-x: hidden; 
+}
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* ===== TITLE ===== */
+    .hero-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 40px;
+      text-align: center;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== BOOK IMAGES ===== */
+    .books-container {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .book-image {
+      width: 280px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .book-image:hover {
+      transform: scale(1.03);
+    }
+
+    /* ===== DUCK MASCOT ===== */
+    .duck-mascot {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: clamp(200px, 25vw, 350px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .duck-mascot img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== SUBTITLE ===== */
+    .hero-subtitle {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(1.2rem, 3vw, 2.2rem);
+      text-align: center;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 2;
+      margin-left: 120px;
+    }
+
+    /* ===== CTA BUTTON ===== */
+    .cta-button {
+      display: inline-block;
+      padding: 14px 48px;
+      background-color: #ffffff;
+      color: #1a1a1a;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.3rem;
+      border: 2px solid yellow;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-button:hover {
+      background-color: #ffffff7e;
+      color: #201e1e;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+    }
+
+    /* ===== MUSICAL NOTES ANIMATION ===== */
+    .music-note {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0;
+      animation: float-note 3s ease-in-out infinite;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .music-note:nth-child(1) {
+      left: clamp(160px, 20vw, 280px);
+      bottom: 60%;
+      animation-delay: 0s;
+    }
+
+    .music-note:nth-child(2) {
+      left: clamp(140px, 18vw, 260px);
+      bottom: 65%;
+      animation-delay: 1s;
+    }
+
+    .music-note:nth-child(3) {
+      left: clamp(180px, 22vw, 300px);
+      bottom: 55%;
+      animation-delay: 2s;
+    }
+
+    @keyframes float-note {
+      0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-60px) rotate(20deg);
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 30px 16px;
+      }
+
+      .books-container {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .book-image {
+        width: 90%;
+        max-width: 320px;
+        height: 180px;
+      }
+
+      .duck-mascot {
+        position: relative;
+        width: 180px;
+        left: auto;
+        bottom: auto;
+        margin-top: 20px;
+      }
+
+      .hero-title {
+        margin-bottom: 24px;
+      }
+
+      .hero-subtitle {
+        margin-bottom: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .book-image {
+        width: 100%;
+        height: 150px;
+      }
+
+      .cta-button {
+        padding: 12px 36px;
+        font-size: 1.1rem;
+      }
+    }

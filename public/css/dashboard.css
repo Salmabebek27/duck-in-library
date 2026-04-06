@@ -1,0 +1,221 @@
+body {
+            height: 100vh;
+            overflow: hidden; /* Matikan scroll seluruh layar */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Bungkus Sidebar & Content */
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden; /* Penting: supaya wrapper nggak ikut melar */
+        }
+
+        /* Sidebar: Paksa jangan ada scrollbar */
+        aside {
+            height: 100%;
+            overflow: hidden !important; 
+            flex-shrink: 0;
+        }
+
+        /* Content Tengah: HANYA INI YANG BOLEH SCROLL */
+        main#content {
+            flex: 1;
+            overflow-y: auto !important; /* Kran scroll dinyalakan di sini saja */
+            height: 100%;
+        }
+.sectionprofile1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%
+}
+
+.divprofile1 {
+    background-color: white;
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 900px;
+    border: 1px solid #fde047;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    box-sizing: border-box;
+}
+
+.h2profile1 {
+    font-size: 24px;
+    line-height: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.divprofile2 {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+}
+
+.logoprofile {
+    font-size: 60px;
+    color: #9ca3af;
+    display: inline-block;
+    line-height: 1;
+}
+
+.labelprofile1 {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.divprofile3 {
+    padding: 12px;
+    background-color: #f9fafb;
+    border-radius: 12px;
+    border: 1px solid #000000;
+    box-sizing: border-box;
+}
+
+.divadmin1 {
+    display: flex;
+    flex: 1 1 0%;
+    overflow: hidden;
+    min-height: calc(100vh - 80px);
+    box-sizing: border-box;
+}
+
+.mainadmin1 {
+    flex: 1 1 0%;
+    padding: 24px;
+    transition: all 0.3s ease;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.column-wrapper {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    /* align-items: center;  <-- Hapus atau komentari baris ini */
+    align-items: stretch; /* Biar konten memenuhi lebar kolom */
+    gap: 20px;
+}
+
+/* Pastikan judul ganti password rata kiri */
+.column-wrapper h3 {
+    text-align: left !important;
+    width: 100%;
+}
+
+/* Memastikan kolom profil (kiri) tetap terlihat bagus dengan icon di tengah */
+.column-wrapper:first-child {
+    align-items: center; 
+}
+
+/* Style tambahan untuk input agar putih & tombol simpan */
+.input-field {
+    width: 100%;
+    background-color: white !important;
+    outline: none;
+}
+
+.btn-save {
+    width: 100%;
+    padding: 12px;
+    background-color: #fef08a;
+    color: rgb(15, 15, 15);
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: opacity 0.2s;
+}
+
+.btn-save:hover {
+    opacity: 0.8;
+}
+
+.w-full {
+    width: 100%;
+}
+
+/* Container pembungkus agar kartu berjejer menyamping */
+.divprofile-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px; /* Jarak antar kotak putih */
+    width: 100%;
+    max-width: 1100px; /* Diperlebar sedikit karena sekarang ada 2 kotak */
+    padding: 20px;
+}
+
+/* Style untuk masing-masing kartu putih */
+.divprofile-card {
+    background-color: white;
+    border-radius: 24px;
+    padding: 40px;
+    flex: 1; /* Biar ukuran kedua kotak sama rata */
+    border: 1px solid #fde047;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    box-sizing: border-box;
+    min-height: 550px; /* Biar tinggi kotak seragam */
+}
+
+/* Pastikan section profile tetap center di layar */
+.sectionprofile1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 100px);
+}
+
+.navsidebar1 {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(0, 0, 0, 0.3);
+    background-color: #fef08a;
+    min-width: 64px;
+    width: 256px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    padding-left: 24px;
+    padding-right: 24px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+.navsidebar1 > * + * {
+    margin-top: 32px;
+}
+
+.asidebar {
+    display: flex;             
+    align-items: center;    
+    text-decoration: none;   
+    color: #1a1a1a;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+.asidebar.active {
+    background-color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+    box-shadow: none;
+    color: #000000;
+}
+/* Mengatur jarak horizontal antar elemen di dalamnya (space-x-3) */
+.asidebar > * + * {
+    margin-left: 12px;        
+}
